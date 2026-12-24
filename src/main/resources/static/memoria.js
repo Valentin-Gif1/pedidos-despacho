@@ -8,7 +8,7 @@ const SIGUIENTES = {
   CANCELADO: []
 };
 const base = { clientes: [], productos: [], pedidos: [], repartos: [] };
-let ultimoId = 0;
+const ultimoId = { clientes: 0, productos: 0, pedidos: 0, repartos: 0 };
 
 const copia = x => structuredClone(x);
 const suma = (lista, f) => lista.reduce((total, x) => total + f(x), 0);
@@ -21,7 +21,7 @@ function buscar(tabla, id, nombre) {
   return fila;
 }
 function agregar(tabla, fila) {
-  const nueva = { id: ++ultimoId, ...fila };
+  const nueva = { id: ++ultimoId[tabla], ...fila };
   base[tabla].push(nueva);
   return nueva;
 }
@@ -150,7 +150,7 @@ export async function cargarEjemplo() {
   const deposito = await api.crearCliente({ nombre: 'Depósito de ejemplo', telefono: '', direccion: 'Calle 2 N.º 200', localidad: 'Localidad B' });
   const productos = [];
   for (const [nombre, precio, stock] of [['Caja de cartón', 1800, 40], ['Cinta de embalar', 2500, 25], ['Film para pallets', 14500, 6]]) {
-    productos.push(await api.crearProducto({ codigo: 'EJ-' + (ultimoId + 1), nombre, precio, stock }));
+    productos.push(await api.crearProducto({ codigo: 'EJ-' + (ultimoId.productos + 1), nombre, precio, stock }));
   }
   const primero = await api.crearPedido({ clienteId: comercio.id, items: [{ productoId: productos[0].id, cantidad: 10 }, { productoId: productos[1].id, cantidad: 4 }] });
   await api.crearPedido({ clienteId: deposito.id, items: [{ productoId: productos[2].id, cantidad: 2 }] });
