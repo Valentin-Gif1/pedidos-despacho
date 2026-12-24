@@ -1,0 +1,6 @@
+target/
+datos/
+.idea/
+*.iml
+.vscode/
+nb-configuration.xml
